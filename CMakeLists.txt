@@ -1,6 +1,7 @@
 cmake_minimum_required(VERSION 3.8)
 project(test_opencv)
 find_package(OpenCV REQUIRED core highgui imgproc)
+set(CMAKE_CXX_STANDARD 11)
 
 add_executable(test_client main.cpp App.cpp FakeRecogniser.cpp JSONSender.cpp)
 
@@ -17,6 +18,8 @@ FetchContent_Populate(cpp-httplib)
 target_include_directories(test_client PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
 
+
 add_executable(test_server server.cpp)
-target_include_directories(test_server PUBLIC ~/cpp-httplib/cpp-httplib)
+#target_include_directories(test_server PUBLIC ~/cpp-httplib/cpp-httplib)
 target_include_directories(test_server PUBLIC ~/rapidjson/include)
+target_include_directories(test_server PUBLIC "${cpp-httplib_SOURCE_DIR}")
