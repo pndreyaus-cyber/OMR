@@ -1,34 +1,30 @@
 #include <string>
 #include <cmath>
+#include <fstream>
+#include <sstream>
+#include <map>
 #include "opencv2/opencv.hpp"
 #include "table.h"
 #include "app.h"
 #include "recogniser.h"
 #include "sender.h"
 
-
 const int MIN_VAL = 10;
 
-void recogniseStickersByThreshold(Mat& image,std::vector<Mat> &stickers) {
+Mat recogniseStickersByThreshold(Mat& image) { // Обрезает таблицу по контурам
     Mat image_hsv; 
     std::vector< std::vector<Point> > contours;
     cvtColor(image, image_hsv, COLOR_BGR2HSV ); // Преобразуем в hsv
-    Mat tmp_img(image.size(),CV_8U); 
+    Mat tmp_img(image.size(),CV_8U);
+    Mat mask1, mask2; 
     // Выделение подходящих по цвету областей. Цвет задается константой :) 
     inRange(image_hsv, Scalar(0, 0, 0), 
-    Scalar(180, 255, 120), tmp_img); 
+    Scalar(60, 255, 130), mask1); // 
+    inRange(image_hsv, Scalar(50, 0, 0), Scalar(150, 255, 255), mask2);
+    tmp_img = mask1 | mask2;
     // "Замазать" огрехи в при выделении по цвету 
-#ifdef SHOW_IM
-    imshow("edges", tmp_img);
-    waitKey(0);
-#endif
     dilate(tmp_img,tmp_img,Mat(),Point(-1,-1), 1); 
     erode(tmp_img,tmp_img,Mat(),Point(-1,-1), 1);
-#ifdef SHOW_IM
-    imshow("edges", tmp_img);
-    waitKey(0); 
-#endif
-
     //Выделение непрерывных областей 
     findContours(tmp_img,contours, RETR_EXTERNAL, CHAIN_APPROX_NONE); 
     for (uint i = 0; i<contours.size(); i++) { 
@@ -39,7 +35,7 @@ void recogniseStickersByThreshold(Mat& image,std::vector<Mat> &stickers) {
         if(sticker.size().width < MIN_VAL || sticker.size().height < MIN_VAL){
             continue;
         }
-        stickers.push_back(sticker); //Добавить к массиву распознанных стикеров
+        return sticker;
     } 
 } 
 
@@ -48,32 +44,43 @@ void App::run(Recogniser* recogniser, Sender* sender, int OP, int img_num){
     namedWindow("edges",1);
 
     Mat frame = imread("../img/img" + std::to_string(img_num) + ".jpg");
-    resize(frame, frame, Size(), 0.25, 0.25, INTER_LINEAR);
-    std::vector<Mat> stickers;
-    recogniseStickersByThreshold(frame, stickers);
-    //cvtColor(frame, edges, COLOR_BGR2GRAY); //    
-    //GaussianBlur(edges, edges, Size(7,7), 1.5, 1.5); // 
-    //Canny(edges, edges, 0, 30, 3); //  
-
-    Mat cropped_img = stickers[0];
+    resize(frame, frame, Size(), 0.15, 0.15, INTER_LINEAR);
+    
+    Mat cropped_img = recogniseStickersByThreshold(frame);
     Mat cropped_contours, gray_cropped_img;
     cvtColor(cropped_img, gray_cropped_img, COLOR_BGR2GRAY);
-    double thresh = OP; // 300 - 
-    Canny(gray_cropped_img, cropped_contours, 0.4 * thresh, thresh, 3);
+    double thresh = OP; // 300 -
+
+    std::cout << "OP " << thresh << '\n';
+    std::cout << "gray_cropped_img\n";
+    imshow("edges", gray_cropped_img);
+    waitKey(0);
+    std::cout << "ended gray_cropped_img\n"; 
+    Canny(gray_cropped_img, cropped_contours, thresh, 2 *thresh, 5);
+
+    int dilationSize = 2; // Change this to adjust the thickness
+    Mat element = getStructuringElement(MORPH_RECT, Size(2*dilationSize + 1, 2*dilationSize+1));
+    dilate(cropped_contours, cropped_contours, Mat(), Point(-1, -1), 2, 1, 1);
+
+    std::cout << "contours show\n";
+    imshow("edges", cropped_contours);
+    waitKey(0);
+    std::cout << "end contours\n";
 
     std::vector<Vec4i> lines; // Создать вектор для хранения линий
     // Выполнить преобразование хафа
-    imshow("edges", cropped_contours);
-    waitKey(0);
-    HoughLinesP(cropped_contours, lines, 1, CV_PI/180, 200, 10, 250);
-    std::cout << "LINESE " << lines.size() << '\n';
+    HoughLinesP(cropped_contours, lines, 1, CV_PI/180, 50, 50, 30);
+    
+    std::cout << "Lines size " << lines.size() << '\n';
     // Нарисовать линии
     for (size_t i=0; i<lines.size(); i++) {
         Vec4i l = lines[i];
         line(cropped_img, Point(l[0], l[1]), Point(l[2], l[3]), Scalar(255, 0, 0), 3, LINE_AA);
     }
+    std::cout << "lines showing\n";
     imshow("edges", cropped_img);
     waitKey(0);
+    std::cout << "lines done\n";
     sender->send(lines);
 
 
