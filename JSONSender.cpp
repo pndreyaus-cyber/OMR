@@ -3,7 +3,7 @@
 #include "rapidjson/writer.h"
 #include "rapidjson/stringbuffer.h"
 #include "opencv2/opencv.hpp"
-#include "sender.h"
+#include "JSONSender.h"
 #include "httplib.h"
 #include <iostream>
 #include <sstream>

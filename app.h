@@ -1,12 +1,14 @@
 #ifndef APP_H
 #define APP_H
 
-#include "recogniser.h"
-#include "sender.h"
+#include "Recogniser.h"
+#include "Sender.h"
+#include <memory>
 
 class App{
 public:
-    void run(Recogniser *recogniser, Sender* sender, int OP, int img_num);
+    void run(std::shared_ptr<Recogniser> recogniser, 
+    std::shared_ptr<Sender> sender);
 };
 
 #endif

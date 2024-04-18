@@ -1,0 +1,6 @@
+canny_threshold 300
+img_num 7
+recogniser 2
+sender 1
+show_steps 2
+run_tests 1

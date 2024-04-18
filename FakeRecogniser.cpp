@@ -1,16 +1,16 @@
 #include "opencv2/opencv.hpp"
-#include "recogniser.h"
-#include "table.h"
+#include "FakeRecogniser.h"
+#include "Table.h"
 
-Table FakeRecogniser::recognise(Mat* image) {
+Table FakeRecogniser::recognise(cv::Mat image) {
     int rows = 5;
     int cols = 3;
-    std::vector<std::vector<bool>> table = {
-        {true, false, false},
-        {false, true, false},
-        {false, false, true},
-        {true, false, false},
-        {false, true, false}
+    std::vector<std::vector<std::string>> table = {
+        {"S", "S", "S"},
+        {"S", "S", "S"},
+        {"S", "S", "S"},
+        {"S", "S", "S"},
+        {"S", "S", "S"}
     };
     return Table(rows, cols, table);
 }

@@ -1,26 +1,47 @@
 #include <vector>
 #include <cstdlib>
-#include "app.h"
-#include "recogniser.h"
-#include "sender.h"
+#include <memory>
+#include <map>
+#include <fstream>
+#include <unordered_map>
+#include "App.h"
+#include "Recogniser.h"
+#include "FakeRecogniser.h"
+#include "OpencvRecogniser.h"
+#include "Sender.h"
+#include "JSONSender.h"
+#include "Parameters.h"
 
 using namespace cv;
+//std::unordered_map<std::string, int> parameters;
 
-Recogniser* factory(int recogniser_type){
-    switch(recogniser_type){
+std::shared_ptr<Recogniser> recogniserFactory(){
+    switch(parameters["recogniser"]){
         case 1:
-            return new FakeRecogniser();
+            return std::make_shared<FakeRecogniser>();
+            break;
+        case 2:
+            return std::make_shared<OpencvRecogniser>();
             break;
         default:
-            return new FakeRecogniser();
+            return std::make_shared<FakeRecogniser>();
     }
 }
 
-int main(int argc, char** argv) {    
+std::shared_ptr<Sender> senderFactory(){
+    switch(parameters["sender"]){
+        case 1:
+            return std::make_shared<JSONSender>();
+            break;
+        default:
+            return std::make_shared<JSONSender>();
+    }
+}
+
+int main(int argc, char** argv) {
+    loadParameters();    
     App app;
-    Recogniser* recogniser = factory(1);
-    Sender* sender = new JSONSender();
-    app.run(recogniser, sender, std::atoi(argv[1]), std::atoi(argv[2]));
-    delete recogniser;
-    delete sender;
+    std::shared_ptr<Recogniser> recogniser = recogniserFactory();
+    std::shared_ptr<Sender> sender = senderFactory();
+    app.run(recogniser, sender);
 }
