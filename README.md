@@ -6,4 +6,4 @@
 ./test_server
 
 Для сборки проекта в файле CMakeLists.txt нужно изменить путь к установленной библиотеке rapidjson.
-
+cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build 
