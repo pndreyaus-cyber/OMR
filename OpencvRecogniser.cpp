@@ -10,6 +10,8 @@
 #include <cmath>
 #include <algorithm>
 
+#define TESTS
+
 using namespace std;
 using namespace cv;
 
@@ -152,8 +154,8 @@ bool isCellEmpty(Mat& cellImage){
     int w = cellImage.size().width;
     int h = cellImage.size().height;
     Mat croppedBorders = cellImage(Rect(w * (1 - k) / 2, h * (1 - k) / 2, w * k, h * k));
-    imshow(wndname, croppedBorders);
-    waitKey(0);
+    //imshow(wndname, croppedBorders);
+    // waitKey(0);
     int histSize = 20;
     float range[] = { 0, 256 }; //the upper boundary is exclusive
     bool uniform = true, accumulate = false;
@@ -173,11 +175,13 @@ bool isCellEmpty(Mat& cellImage){
     for(int i = 0; i < 12; ++i){
         blackPixels += hist.at<float>(i);
     }
+#ifndef TESTS
     if(blackPixels > 30){
         std::cout << " Отмечена\n";
     }else{
         std::cout << " Пустая\n";
     }
+#endif
 
     return blackPixels <= 30;
     /*
@@ -197,12 +201,14 @@ Table OpencvRecogniser::recognise(Mat image){
 
     vector<vector<Point>> squares;
     findSquares(image, squares);
-    std::cout << "squares size " << squares.size() << '\n';
+    //std::cout << "squares size " << squares.size() << '\n';
+#ifndef TESTS
     Mat image_cpp = image.clone();
     polylines(image_cpp, squares, true, Scalar(0, 255, 0), 3, LINE_AA);
     imshow(wndname, image_cpp);
     waitKey(0);
-    
+#endif    
+
     // findSquares() найдет также и внешние прямоугольники, а надо только клетки таблицы
     // Из всех прямоугольников оставляем только прямоугольники, обозначающие клетки
     int num_cells = squares.size();
@@ -271,9 +277,9 @@ Table OpencvRecogniser::recognise(Mat image){
         ++col_num;
     }
     int row_num = num_cells / col_num;
-    std::cout << "TABLE " << row_num << ' ' << col_num << '\n';
+    //std::cout << "TABLE " << row_num << ' ' << col_num << '\n';
 
-
+#ifndef TESTS
     if(parameters["show_steps"] == 2){
         std::cout << "num_cells " << num_cells << '\n'; 
         for(int sq_n = 0; sq_n < num_cells; ++sq_n){
@@ -288,6 +294,7 @@ Table OpencvRecogniser::recognise(Mat image){
         imshow(wndname, image);
         waitKey(0);
     }
+#endif
     
     std::vector<std::vector<std::string>> table_vec(row_num, std::vector<std::string>(col_num, "E"));
     Mat grayImage;
