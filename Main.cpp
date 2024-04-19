@@ -12,6 +12,7 @@
 #include "JSONSender.h"
 #include "Parameters.h"
 #include "FakePrint.h"
+#include "JSONPrint.h"
 #include "Print.h"
 using namespace cv;
 //std::unordered_map<std::string, int> parameters;
@@ -39,10 +40,12 @@ std::shared_ptr<Sender> senderFactory(){
     }
 }
 std::shared_ptr<Print> printFactory(){
-    switch(parameters["print"]){
+    switch(parameters["printer"]){
         case 1:
             return std::make_shared<FakePrint>();
             break;
+        case 2:
+            return std::make_shared<JSONPrint>();
         default:
             return std::make_shared<FakePrint>();
     }

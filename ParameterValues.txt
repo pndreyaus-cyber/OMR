@@ -6,4 +6,4 @@ show_steps 1
 run_tests 1
 true_img_num 1
 false_img_num 5
-print 1
+printer 2
