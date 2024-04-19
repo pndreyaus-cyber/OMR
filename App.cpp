@@ -11,7 +11,7 @@
 const int MIN_VAL = 10;
 
 void App::run(std::shared_ptr<Recogniser> recogniser, std::shared_ptr<Sender> sender){
-    cv::Mat frame = cv::imread("../img/img" + std::to_string(parameters["img_num"]) + ".jpg");
+    cv::Mat frame = cv::imread("../true/img1.jpg");
     Table t = recogniser->recognise(frame);
     std::cout << "Таблица размером " << t.getRowNum() << " на " << t.getColNum() << '\n';
     for(int r = 0; r < t.getRowNum(); ++r){
