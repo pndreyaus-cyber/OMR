@@ -1,3 +1,6 @@
+М3О-214Б-22
+Крылова, Петров
+
 После сборки проекта, запускать клиент нужно с двумя параметрами 
 ./test_client 300 2
 Первый параметр используется дял параметра Преобразования Хафа (хорошие параметры 300-600).
@@ -7,3 +10,19 @@
 
 Для сборки проекта в файле CMakeLists.txt нужно изменить путь к установленной библиотеке rapidjson.
 cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build 
+
+Для запуска проекта:<br>
+1. mkdir build
+2. cd build
+3. cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build 
+4. cmake --build .
+5. ./client
+
+Для загрузки изменений на сайт<br>
+1. Выйти в папку pz
+2. rm -rf build
+3. git status
+4. git add .......
+5. git commit -m "комментарий"
+6. git push
+

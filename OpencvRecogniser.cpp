@@ -10,7 +10,7 @@
 #include <cmath>
 #include <algorithm>
 
-//#define TESTS
+#define TESTS
 
 using namespace std;
 using namespace cv;
@@ -292,11 +292,12 @@ Table OpencvRecogniser::recognise(Mat image){
     for(int i = 0; i < num_cells; ++i){
         true_sq_arr.push_back(squares[i]);
     }
+/*
     Mat img_cp = image.clone();
     polylines(img_cp, true_sq_arr, true, Scalar(0, 255, 0), 3, LINE_AA);
     imshow(wndname, img_cp);
     waitKey(0);
-
+*/
     
     std::vector<std::vector<std::string>> table_vec(row_num, std::vector<std::string>(col_num, "E"));
     Mat grayImage;
