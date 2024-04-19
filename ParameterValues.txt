@@ -1,6 +1,9 @@
 canny_threshold 300
-img_num 7
+img_num 2
 recogniser 2
 sender 1
 show_steps 1
 run_tests 1
+true_img_num 1
+false_img_num 5
+print 1

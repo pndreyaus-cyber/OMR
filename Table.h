@@ -20,6 +20,7 @@ public:
     std::string get(int row, int col);
     int getRowNum();
     int getColNum();
+    void print();
 };
 
 #endif
