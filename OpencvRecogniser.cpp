@@ -49,7 +49,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
         // try several threshold levels
         for( int l = 0; l < N; l++)
         {
-            // hack: use Canny instead of zero threshold level.
             // Canny helps to catch squares with gradient shading
             if( l == 0 )
             {
@@ -79,13 +78,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                 // to the contour perimeter
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
 
-                // square contours should have 4 vertices after approximation
-                // relatively large area (to filter out noisy contours)
-                // and be convex.
-                // Note: absolute value of an area is used because
-                // area may be positive or negative - in accordance with the
-                // contour orientation
-                //std::cout << "cont area " << contourArea(approx) << '\n';
                 if( approx.size() == 4 &&
                     fabs(contourArea(approx)) > 450 &&
                     isContourConvex(approx) )
@@ -102,13 +94,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                     // if cosines of all angles are small
                     // (all angles are ~90 degree) then write quandrange
                     // vertices to resultant sequence
-                    /*
-                    Mat image_cp = image;
-                    std::cout << "maxCos " << maxCosine << '\n';
-                    polylines(image_cp, vector<vector<Point>>{approx}, true, Scalar(0, 255, 0), 3, LINE_AA);
-                    imshow(wndname, image_cp);
-                    waitKey(0);
-                    */
                     if( maxCosine < 0.3 )
                         squares.push_back(approx);
                 }
@@ -196,7 +181,7 @@ bool isCellEmpty(Mat& cellImage){
 }
 
 
-Table OpencvRecogniser::recognise(Mat image){
+Table OpencvRecogniser::recognise(Mat image, string show_steps){
     resize(image, image, Size(), 0.15, 0.15, INTER_LINEAR);
 
     vector<vector<Point>> squares;
