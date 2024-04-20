@@ -49,7 +49,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
         // try several threshold levels
         for( int l = 0; l < N; l++)
         {
-            // hack: use Canny instead of zero threshold level.
             // Canny helps to catch squares with gradient shading
             if( l == 0 )
             {
@@ -79,13 +78,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                 // to the contour perimeter
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
 
-                // square contours should have 4 vertices after approximation
-                // relatively large area (to filter out noisy contours)
-                // and be convex.
-                // Note: absolute value of an area is used because
-                // area may be positive or negative - in accordance with the
-                // contour orientation
-                //std::cout << "cont area " << contourArea(approx) << '\n';
                 if( approx.size() == 4 &&
                     fabs(contourArea(approx)) > 450 &&
                     isContourConvex(approx) )
@@ -102,13 +94,6 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                     // if cosines of all angles are small
                     // (all angles are ~90 degree) then write quandrange
                     // vertices to resultant sequence
-                    /*
-                    Mat image_cp = image;
-                    std::cout << "maxCos " << maxCosine << '\n';
-                    polylines(image_cp, vector<vector<Point>>{approx}, true, Scalar(0, 255, 0), 3, LINE_AA);
-                    imshow(wndname, image_cp);
-                    waitKey(0);
-                    */
                     if( maxCosine < 0.3 )
                         squares.push_back(approx);
                 }
@@ -280,7 +265,7 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
     //std::cout << "TABLE " << row_num << ' ' << col_num << '\n';
 
 #ifndef TESTS
-    if(show_steps==1){
+    if(show_steps == "show_steps"){
         std::cout << "num_cells " << num_cells << '\n'; 
         for(int sq_n = 0; sq_n < num_cells; ++sq_n){
             Mat image_cp = image.clone();
@@ -289,7 +274,7 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
             waitKey(0);
         }
     }
-    if(show_steps == 1){
+    if(show_steps == "show_steps"){
         polylines(image, squares, true, Scalar(0, 255, 0), 3, LINE_AA);
         imshow(wndname, image);
         waitKey(0);

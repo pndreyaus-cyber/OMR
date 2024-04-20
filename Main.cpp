@@ -14,44 +14,36 @@
 #include "NormalPrint.h"
 #include "Print.h"
 using namespace cv;
-//std::unordered_map<std::string, int> parameters;
 
 std::shared_ptr<Recogniser> recogniserFactory(string recogniser){
-    switch(recogniser){
-        case 1:
-            return std::make_shared<FakeRecogniser>();
-            break;
-        case 2:
-            return std::make_shared<OpencvRecogniser>();
-            break;
-        default:
-            return std::make_shared<FakeRecogniser>();
+    if(recogniser == "fake"){
+        return std::make_shared<FakeRecogniser>();
+    }else if(recogniser == "opencv"){
+        return std::make_shared<OpencvRecogniser>();
+    }else{
+        return std::make_shared<FakeRecogniser>();
     }
 }
 
 std::shared_ptr<Sender> senderFactory(string sender){
-    switch(sender){
-        case 1:
-            return std::make_shared<JSONSender>();
-            break;
-        default:
-            return std::make_shared<JSONSender>();
+    if(sender == "json"){
+        return std::make_shared<JSONSender>();
+    }else{
+        return std::make_shared<JSONSender>();
     }
 }
 std::shared_ptr<Print> printFactory(string print){
-    switch(print){
-        case 1:
-            return std::make_shared<FakePrint>();
-            break;
-        default:
-            return std::make_shared<FakePrint>();
+    if(print == "normal"){
+        return std::make_shared<FakePrint>();
+    }else{
+        return std::make_shared<FakePrint>();
     }
 }
 int main(int argc, char** argv) {
-    loadParameters();    
+    std::unordered_map<std::string, std::string> parameters = loadParameters();    
     App app;
-    std::shared_ptr<Recogniser> recogniser = recogniserFactory();
-    std::shared_ptr<Sender> sender = senderFactory();
-    std::shared_ptr<Print> print = printFactory();
-    app.run(recogniser, sender, print);
+    std::shared_ptr<Recogniser> recogniser = recogniserFactory(parameters["recogniser"]);
+    std::shared_ptr<Sender> sender = senderFactory(parameters["sender"]);
+    std::shared_ptr<Print> print = printFactory(parameters["print"]);
+    app.run(recogniser, sender, print, parameters["true_img_num"], parameters["false_img_num"], parameters["show_steps"]);
 }
