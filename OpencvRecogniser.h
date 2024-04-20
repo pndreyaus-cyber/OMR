@@ -8,7 +8,7 @@
 class OpencvRecogniser : public Recogniser{  
 public:
     OpencvRecogniser(){}
-    Table recognise(cv::Mat image) override;
+    Table recognise(cv::Mat image, std::string show_steps) override;
 };
 
 #endif

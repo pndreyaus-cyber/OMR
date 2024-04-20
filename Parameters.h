@@ -3,6 +3,5 @@
 
 #include <unordered_map>
 #include <string>
-extern std::unordered_map<std::string, int> parameters;
-void loadParameters();
+std::unordered_map<std::string, std::string> loadParameters(std::string parametersFileName);
 #endif

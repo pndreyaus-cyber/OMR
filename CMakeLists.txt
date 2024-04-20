@@ -32,7 +32,7 @@ add_executable(server
   OpencvRecogniser.cpp
   Table.cpp
   Parameters.cpp
-  FakePrint.cpp
+  NormalPrint.cpp
   JSONPrint.cpp
   Check.cpp
 )
@@ -41,10 +41,7 @@ target_link_libraries(server ${OpenCV_LIBS})
 target_include_directories(server PUBLIC ~/rapidjson/include)
 target_include_directories(server PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
-
-
 #[===[
-
 include(FetchContent)
 FetchContent_Declare(
   googletest

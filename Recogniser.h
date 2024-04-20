@@ -7,7 +7,7 @@
 class Recogniser{
 public:
     virtual ~Recogniser(){}
-    virtual Table recognise(cv::Mat image) = 0;
+    virtual Table recognise(cv::Mat image, std::string show_steps) = 0;
 };
 
 #endif

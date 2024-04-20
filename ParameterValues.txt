@@ -1,9 +1,6 @@
-canny_threshold 300
-img_num 2
-recogniser 2
-sender 1
-show_steps 0
-run_tests 1
+recogniser opencv
+sender json
+show_steps yes
 true_img_num 1
-false_img_num 1
-printer 2
+false_img_num 4
+printer normal
