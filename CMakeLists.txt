@@ -4,7 +4,7 @@ find_package(OpenCV REQUIRED core highgui imgproc)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(client Main.cpp App.cpp FakeRecogniser.cpp JSONSender.cpp Table.cpp OpencvRecogniser.cpp Parameters.cpp FakePrint.cpp Check.cpp)
+add_executable(client Main.cpp App.cpp FakeRecogniser.cpp JSONSender.cpp Table.cpp OpencvRecogniser.cpp Parameters.cpp NormalPrint.cpp Check.cpp)
 
 include_directories(${OpenCV_INCLUDE_DIRS})
 target_link_libraries(client ${OpenCV_LIBS})
