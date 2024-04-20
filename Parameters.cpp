@@ -5,7 +5,7 @@
 std::unordered_map<std::string, std::string> loadParameters(){
     std::ifstream file("../ParameterValues.txt");
     std::string line, parameterName;
-    int parameterValue;
+    std::string parameterValue;
     std::unordered_map<std::string, std::string> parameters;
     while(std::getline(file, line)){
         std::size_t spacePos = line.find(' ');

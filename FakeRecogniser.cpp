@@ -2,7 +2,7 @@
 #include "FakeRecogniser.h"
 #include "Table.h"
 
-Table FakeRecogniser::recognise(cv::Mat image) {
+Table FakeRecogniser::recognise(cv::Mat image, std::string show_steps) {
     int rows = 5;
     int cols = 3;
     std::vector<std::vector<std::string>> table = {

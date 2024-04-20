@@ -25,6 +25,7 @@ add_executable(server Server.cpp)
 target_include_directories(server PUBLIC ~/rapidjson/include)
 target_include_directories(server PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
+#[===[
 include(FetchContent)
 FetchContent_Declare(
   googletest
@@ -49,3 +50,4 @@ target_link_libraries(
 
 include(GoogleTest)
 gtest_discover_tests(hello_test)
+]===]

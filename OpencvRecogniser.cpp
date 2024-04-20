@@ -265,7 +265,7 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
     //std::cout << "TABLE " << row_num << ' ' << col_num << '\n';
 
 #ifndef TESTS
-    if(show_steps==1){
+    if(show_steps == "show_steps"){
         std::cout << "num_cells " << num_cells << '\n'; 
         for(int sq_n = 0; sq_n < num_cells; ++sq_n){
             Mat image_cp = image.clone();
@@ -274,7 +274,7 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
             waitKey(0);
         }
     }
-    if(show_steps == 1){
+    if(show_steps == "show_steps"){
         polylines(image, squares, true, Scalar(0, 255, 0), 3, LINE_AA);
         imshow(wndname, image);
         waitKey(0);
