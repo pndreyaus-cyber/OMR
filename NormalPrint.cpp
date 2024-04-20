@@ -1,10 +1,10 @@
 
-#include "FakePrint.h"
+#include "NormalPrint.h"
 #include "Table.h"
 #include <vector>
 #include <iostream>
 using namespace std;
-void FakePrint::print(vector <vector<int>> Mist1) {
+void NormalPrint::print(vector <vector<int>> Mist1) {
     for (int i=0;i<Mist1.size();i++){
         for (int j=0;j<Mist1[i].size();j++){
             cout<<Mist1[i][j]+1<<" ";
