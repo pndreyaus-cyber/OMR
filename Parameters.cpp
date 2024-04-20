@@ -2,8 +2,8 @@
 #include <fstream>
 #include <string>
 
-std::unordered_map<std::string, std::string> loadParameters(){
-    std::ifstream file("../ParameterValues.txt");
+std::unordered_map<std::string, std::string> loadParameters(std::string parametersFileName){
+    std::ifstream file("../" + parametersFileName);
     std::string line, parameterName;
     std::string parameterValue;
     std::unordered_map<std::string, std::string> parameters;

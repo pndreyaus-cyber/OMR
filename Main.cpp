@@ -34,16 +34,29 @@ std::shared_ptr<Sender> senderFactory(string sender){
 }
 std::shared_ptr<Print> printFactory(string print){
     if(print == "normal"){
-        return std::make_shared<FakePrint>();
+        return std::make_shared<NormalPrint>();
     }else{
-        return std::make_shared<FakePrint>();
+        return std::make_shared<NormalPrint>();
     }
 }
 int main(int argc, char** argv) {
-    std::unordered_map<std::string, std::string> parameters = loadParameters();    
+    std::string parametersFileName;
+    if(argc == 1){
+        parametersFileName = "ParameterValues.txt";
+    }else{
+        parametersFileName = argv[1];
+    }
+    std::unordered_map<std::string, std::string> parameters = loadParameters(parametersFileName);    
     App app;
     std::shared_ptr<Recogniser> recogniser = recogniserFactory(parameters["recogniser"]);
     std::shared_ptr<Sender> sender = senderFactory(parameters["sender"]);
     std::shared_ptr<Print> print = printFactory(parameters["print"]);
-    app.run(recogniser, sender, print, parameters["true_img_num"], parameters["false_img_num"], parameters["show_steps"]);
+    app.run(
+        recogniser, 
+        sender,
+        print,
+        parameters["true_img_num"],
+        parameters["false_img_num"],
+        parameters["show_steps"]
+    );
 }
