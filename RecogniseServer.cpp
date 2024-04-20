@@ -1,0 +1,62 @@
+#include <cmath>
+#include <memory>
+#include "opencv2/opencv.hpp"
+#include "Table.h"
+#include "Recogniser.h"
+#include "Sender.h"
+#include "Parameters.h"
+#include "Print.h"
+#include "RecogniseServer.h"
+#include "httplib.h"
+#include "rapidjson/document.h"
+#include "rapidjson/error/en.h"
+#include <string>
+
+using namespace rapidjson;
+using namespace httplib;
+using namespace cv;
+using namespace std;
+
+vector < vector<int> > Check(Table t1, Table t2);
+void RecogniseServer::run(std::shared_ptr<Recogniser> recogniser, std::shared_ptr<Print> print){
+    Server svr;
+    bool true_image = false;
+
+    svr.Post("/upload_image", [&true_image](const Request& req, Response& res){
+        string image_name;
+        if(!true_image){
+            image_name = "../server/img/true.jpg";
+            true_image = true;
+            res.set_content("Картинка с правильными ответами загружена на сервер", "text/plain");
+        }else{
+            image_name = "../server/img/false.jpg";
+            true_image = false;
+            res.set_content("Картинка для проверки загружена на сервер", "text/plain");
+        }
+        ofstream imageFile(image_name, ios::out | ios::binary);
+        imageFile.write(req.body.c_str(), req.body.size());
+        imageFile.close();
+    });
+
+    svr.Get("/mistakes", [&recogniser, &print](const Request& req, Response& res) {  
+        Mat frame1 = imread("../server/img/true.jpg");
+        if(frame1.empty()){
+            res.set_content("Вы не загрузили изображение с правильными ответами", "text/plain");
+            return;
+        }
+        Table t1 = recogniser->recognise(frame1);
+        t1.print();
+        Mat frame2 = imread("../server/img/false.jpg");
+        if(frame2.empty()){
+            res.set_content("Вы не загрузили изображение для проверки", "text/plain");
+            return;
+        }
+        Table t2 = recogniser->recognise(frame2);
+        t2.print();
+        vector<vector<int>> Mist1 = Check(t1,t2);
+        string mistakes = print->print(Mist1);
+        res.set_content(mistakes, "text/plain");
+    });
+
+    svr.listen("localhost", 8080);
+}

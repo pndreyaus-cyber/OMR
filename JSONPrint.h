@@ -6,7 +6,7 @@
 class JSONPrint : public Print{  
 public:
     JSONPrint(){}
-    void print(vector <vector<int>> Mist1) override;
+    string print(vector <vector<int>> Mist1) override;
 };
 
 #endif

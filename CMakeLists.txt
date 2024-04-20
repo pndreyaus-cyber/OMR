@@ -7,18 +7,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(client 
   Main.cpp
   App.cpp
-  FakeRecogniser.cpp
-  OpencvRecogniser.cpp
   JSONSender.cpp
-  Table.cpp
   Parameters.cpp
-  FakePrint.cpp
-  JSONPrint.cpp
-  Check.cpp
 )
 
 include_directories(${OpenCV_INCLUDE_DIRS})
-target_link_libraries(client ${OpenCV_LIBS})
+#target_link_libraries(client ${OpenCV_LIBS})
 target_include_directories(client PUBLIC ~/rapidjson/include)
 
 include(FetchContent)
@@ -31,10 +25,25 @@ target_include_directories(client PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
 
 
-add_executable(server Server.cpp)
+add_executable(server 
+  RecogniseServer.cpp
+  RecogniseServerMain.cpp
+  FakeRecogniser.cpp
+  OpencvRecogniser.cpp
+  Table.cpp
+  Parameters.cpp
+  FakePrint.cpp
+  JSONPrint.cpp
+  Check.cpp
+)
 #target_include_directories(test_server PUBLIC ~/cpp-httplib/cpp-httplib)
+target_link_libraries(server ${OpenCV_LIBS})
 target_include_directories(server PUBLIC ~/rapidjson/include)
 target_include_directories(server PUBLIC "${cpp-httplib_SOURCE_DIR}")
+
+
+
+#[===[
 
 include(FetchContent)
 FetchContent_Declare(
@@ -60,3 +69,4 @@ target_link_libraries(
 
 include(GoogleTest)
 gtest_discover_tests(hello_test)
+]===]
