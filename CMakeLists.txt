@@ -27,7 +27,7 @@ target_include_directories(client PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
 add_executable(server 
   RecogniseServer.cpp
-  RecogniseServerMain.cpp
+  MainServer.cpp
   FakeRecogniser.cpp
   OpencvRecogniser.cpp
   Table.cpp

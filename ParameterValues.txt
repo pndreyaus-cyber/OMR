@@ -1,6 +1,6 @@
 recogniser opencv
 sender json
-show_steps yes
-true_img_num 1
-false_img_num 4
+show_steps no
+true_img_num 2
+false_img_num 7
 printer normal

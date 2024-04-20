@@ -18,12 +18,21 @@ public:
     }
     virtual ~Sender(){}
     virtual void send(string sendStr) = 0;
-    string mistakes(){
-        auto res = cli.Get("/mistakes");
+    string mistakes(string falseImagePath){
+        ifstream imageFile(falseImagePath, ios::binary);
+        if (!imageFile) {
+            cerr << "не найдена картинка, которую хотите отправить: " << falseImagePath << endl;
+            return "не найдена картинка";
+        }
+        stringstream imageBuffer;
+        imageBuffer << imageFile.rdbuf();
+
+        auto res = cli.Post("/mistakes", imageBuffer.str(), "image/jpeg");
+
         return res->body;
     }
 
-    void sendImage(string imagePath){
+    void sendTrueImage(string imagePath){
         ifstream imageFile(imagePath, ios::binary);
         if (!imageFile) {
             cerr << "не найдена картинка, которую хотите отправить: " << imagePath << endl;
@@ -32,7 +41,7 @@ public:
         stringstream imageBuffer;
         imageBuffer << imageFile.rdbuf();
 
-        auto res = cli.Post("/upload_image", imageBuffer.str(), "image/jpeg");
+        auto res = cli.Post("/upload_true_image", imageBuffer.str(), "image/jpeg");
         if (res && res->status == 200) {
             cout << res->body << endl;
         } else {

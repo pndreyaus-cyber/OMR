@@ -6,7 +6,7 @@
 class NormalPrint : public Print{  
 public:
     NormalPrint(){}
-    void print(vector <vector<int>> Mist1) override;
+    string print(vector <vector<int>> Mist1) override;
 };
 
 #endif
