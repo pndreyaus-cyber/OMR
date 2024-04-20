@@ -196,7 +196,7 @@ bool isCellEmpty(Mat& cellImage){
 }
 
 
-Table OpencvRecogniser::recognise(Mat image){
+Table OpencvRecogniser::recognise(Mat image, string show_steps){
     resize(image, image, Size(), 0.15, 0.15, INTER_LINEAR);
 
     vector<vector<Point>> squares;
@@ -280,7 +280,7 @@ Table OpencvRecogniser::recognise(Mat image){
     //std::cout << "TABLE " << row_num << ' ' << col_num << '\n';
 
 #ifndef TESTS
-    if(parameters["show_steps"] == 2){
+    if(show_steps==1){
         std::cout << "num_cells " << num_cells << '\n'; 
         for(int sq_n = 0; sq_n < num_cells; ++sq_n){
             Mat image_cp = image.clone();
@@ -289,7 +289,7 @@ Table OpencvRecogniser::recognise(Mat image){
             waitKey(0);
         }
     }
-    if(parameters["show_steps"] == 1){
+    if(show_steps == 1){
         polylines(image, squares, true, Scalar(0, 255, 0), 3, LINE_AA);
         imshow(wndname, image);
         waitKey(0);

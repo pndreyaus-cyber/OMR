@@ -16,8 +16,8 @@
 using namespace cv;
 //std::unordered_map<std::string, int> parameters;
 
-std::shared_ptr<Recogniser> recogniserFactory(){
-    switch(parameters["recogniser"]){
+std::shared_ptr<Recogniser> recogniserFactory(string recogniser){
+    switch(recogniser){
         case 1:
             return std::make_shared<FakeRecogniser>();
             break;
@@ -29,8 +29,8 @@ std::shared_ptr<Recogniser> recogniserFactory(){
     }
 }
 
-std::shared_ptr<Sender> senderFactory(){
-    switch(parameters["sender"]){
+std::shared_ptr<Sender> senderFactory(string sender){
+    switch(sender){
         case 1:
             return std::make_shared<JSONSender>();
             break;
@@ -38,8 +38,8 @@ std::shared_ptr<Sender> senderFactory(){
             return std::make_shared<JSONSender>();
     }
 }
-std::shared_ptr<Print> printFactory(){
-    switch(parameters["print"]){
+std::shared_ptr<Print> printFactory(string print){
+    switch(print){
         case 1:
             return std::make_shared<FakePrint>();
             break;
