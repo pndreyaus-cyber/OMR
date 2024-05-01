@@ -1,6 +1,5 @@
+app gui
 recogniser opencv
 sender json
 show_steps no
-true_img_num 2
-false_img_num 7
 printer normal

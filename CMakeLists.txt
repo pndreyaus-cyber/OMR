@@ -1,12 +1,15 @@
 cmake_minimum_required(VERSION 3.8)
 project(MaiOpencv)
-find_package(OpenCV REQUIRED core highgui imgproc)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+find_package(OpenCV REQUIRED core highgui imgproc)
+find_package(Qt5 COMPONENTS Widgets REQUIRED)
+
 add_executable(client 
   Main.cpp
-  App.cpp
+  AppConsole.cpp
+  AppGui.cpp
   JSONSender.cpp
   Parameters.cpp
 )
@@ -14,6 +17,7 @@ add_executable(client
 include_directories(${OpenCV_INCLUDE_DIRS})
 #target_link_libraries(client ${OpenCV_LIBS})
 target_include_directories(client PUBLIC ~/rapidjson/include)
+target_link_libraries(client PRIVATE Qt5::Widgets)
 
 include(FetchContent)
 FetchContent_Declare(cpp-httplib
@@ -22,7 +26,6 @@ GIT_TAG v0.15.3
 )
 FetchContent_Populate(cpp-httplib)
 target_include_directories(client PUBLIC "${cpp-httplib_SOURCE_DIR}")
-
 
 
 add_executable(server 

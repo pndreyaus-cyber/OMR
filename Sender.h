@@ -28,7 +28,7 @@ public:
         imageBuffer << imageFile.rdbuf();
 
         auto res = cli.Post("/mistakes", imageBuffer.str(), "image/jpeg");
-
+        
         return res->body;
     }
 

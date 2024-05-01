@@ -1,6 +1,8 @@
 #include <vector>
 #include <memory>
 #include "App.h"
+#include "AppConsole.h"
+#include "AppGui.h"
 #include "Sender.h"
 #include "JSONSender.h"
 #include "Parameters.h"
@@ -12,19 +14,25 @@ std::shared_ptr<Sender> senderFactory(string sender){
         return std::make_shared<JSONSender>();
     }
 }
+
+std::shared_ptr<App> appFactory(string app){
+    if(app == "gui"){
+        return std::make_shared<AppGui>();
+    }else{
+        return std::make_shared<AppConsole>();
+    }
+}
+
 int main(int argc, char** argv) {
     std::string parametersFileName;
+    std::cout << "Program name: " << argv[0] << '\n';
     if(argc == 1){
         parametersFileName = "ParameterValues.txt";
     }else{
         parametersFileName = argv[1];
     }
     std::unordered_map<std::string, std::string> parameters = loadParameters(parametersFileName);    
-    App app;
     std::shared_ptr<Sender> sender = senderFactory(parameters["sender"]);
-    app.run( 
-        sender,
-        parameters["true_img_num"],
-        parameters["false_img_num"]
-    );
+    std::shared_ptr<App> app = appFactory(parameters["app"]);
+    app->run(sender);
 }

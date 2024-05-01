@@ -6,11 +6,10 @@
 
 class App{
 public:
-void run(
-    std::shared_ptr<Sender> sender,
-    std::string true_img_num,
-    std::string false_img_num
-);
+    virtual ~App(){}
+    virtual void run(
+        std::shared_ptr<Sender> sender
+    ) = 0;
 };
 
 #endif
