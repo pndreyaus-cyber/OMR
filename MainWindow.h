@@ -31,6 +31,8 @@ private slots:
 
     void on_remImgButton_clicked();
 
+    void on_checkButton_clicked();
+
 private:
     QStringListModel *model;
     Ui::MainWindow *ui;
