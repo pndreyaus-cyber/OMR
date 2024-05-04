@@ -10,7 +10,7 @@
 #include <cmath>
 #include <algorithm>
 
-//#define TESTS
+#define TESTS
 
 using namespace std;
 using namespace cv;

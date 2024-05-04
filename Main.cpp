@@ -1,29 +1,11 @@
 #include <vector>
-#include <cstdlib>
 #include <memory>
-#include <map>
-#include <fstream>
-#include <unordered_map>
 #include "App.h"
-#include "Recogniser.h"
-#include "FakeRecogniser.h"
-#include "OpencvRecogniser.h"
+#include "AppConsole.h"
+#include "AppGui.h"
 #include "Sender.h"
 #include "JSONSender.h"
 #include "Parameters.h"
-#include "NormalPrint.h"
-#include "Print.h"
-using namespace cv;
-
-std::shared_ptr<Recogniser> recogniserFactory(string recogniser){
-    if(recogniser == "fake"){
-        return std::make_shared<FakeRecogniser>();
-    }else if(recogniser == "opencv"){
-        return std::make_shared<OpencvRecogniser>();
-    }else{
-        return std::make_shared<FakeRecogniser>();
-    }
-}
 
 std::shared_ptr<Sender> senderFactory(string sender){
     if(sender == "json"){
@@ -32,31 +14,25 @@ std::shared_ptr<Sender> senderFactory(string sender){
         return std::make_shared<JSONSender>();
     }
 }
-std::shared_ptr<Print> printFactory(string print){
-    if(print == "normal"){
-        return std::make_shared<NormalPrint>();
+
+std::shared_ptr<App> appFactory(string app){
+    if(app == "gui"){
+        return std::make_shared<AppGui>();
     }else{
-        return std::make_shared<NormalPrint>();
+        return std::make_shared<AppConsole>();
     }
 }
+
 int main(int argc, char** argv) {
     std::string parametersFileName;
+    std::cout << "Program name: " << argv[0] << '\n';
     if(argc == 1){
         parametersFileName = "ParameterValues.txt";
     }else{
         parametersFileName = argv[1];
     }
     std::unordered_map<std::string, std::string> parameters = loadParameters(parametersFileName);    
-    App app;
-    std::shared_ptr<Recogniser> recogniser = recogniserFactory(parameters["recogniser"]);
     std::shared_ptr<Sender> sender = senderFactory(parameters["sender"]);
-    std::shared_ptr<Print> print = printFactory(parameters["print"]);
-    app.run(
-        recogniser, 
-        sender,
-        print,
-        parameters["true_img_num"],
-        parameters["false_img_num"],
-        parameters["show_steps"]
-    );
+    std::shared_ptr<App> app = appFactory(parameters["app"]);
+    app->run(sender);
 }

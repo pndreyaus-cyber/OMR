@@ -2,11 +2,15 @@
 #define NORMAL_PRINT_H
 
 #include "Print.h"
+#include "Table.h"
 
 class NormalPrint : public Print{  
 public:
-    NormalPrint(){}
-    void print(vector <vector<int>> Mist1) override;
+    NormalPrint() {
+        type = "normal";
+    }
+    string print(vector <vector<int>> Mist1) override;
+    string printTable(Table& table) override;
 };
 
 #endif

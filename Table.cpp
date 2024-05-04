@@ -23,3 +23,8 @@ void Table::print(){
     }
     std::cout << "==================\n";
 }
+
+Table Table::emptyTable(){
+    std::vector<std::vector<std::string>> tableV(0);
+    return Table(0, 0, tableV);
+}

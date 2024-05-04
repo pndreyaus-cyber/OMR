@@ -3,13 +3,29 @@
 #include "Table.h"
 #include <vector>
 #include <iostream>
+#include <sstream>
 using namespace std;
-void NormalPrint::print(vector <vector<int>> Mist1) {
+string NormalPrint::print(vector <vector<int>> Mist1) {
+    std::stringstream sout;
     for (int i=0;i<Mist1.size();i++){
         for (int j=0;j<Mist1[i].size();j++){
-            cout<<Mist1[i][j]+1<<" ";
+            sout<<Mist1[i][j]+1<<" ";
         }
-        cout<<endl;
+        sout<<endl;
     }
-    cout<<Mist1.size()<<endl;
+    sout<<Mist1.size()<<endl;
+    return sout.str();
+}
+
+string NormalPrint::printTable(Table& table){
+    std::stringstream sout;
+    sout << "==================\n";
+    for(int r = 0; r < table.getRowNum(); ++r){
+        for(int c = 0; c < table.getColNum(); ++c){
+            sout << table.get(r,c) << ' ';
+        }
+        sout << '\n';
+    }
+    sout << "==================\n";
+    return sout.str();
 }

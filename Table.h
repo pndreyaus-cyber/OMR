@@ -21,6 +21,8 @@ public:
     int getRowNum();
     int getColNum();
     void print();
+    static Table emptyTable();
 };
+
 
 #endif
