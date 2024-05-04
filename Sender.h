@@ -1,6 +1,7 @@
 #ifndef SENDER_H
 #define SENDER_H
 
+#include "Table.h"
 #include "httplib.h"
 #include <string>
 #include <iostream>
@@ -18,6 +19,8 @@ public:
     }
     virtual ~Sender(){}
     virtual void send(string sendStr) = 0;
+    virtual string recognise(string imagePath) = 0;
+
     string mistakes(string falseImagePath){
         ifstream imageFile(falseImagePath, ios::binary);
         if (!imageFile) {

@@ -41,17 +41,30 @@ void RecogniseServer::run(std::shared_ptr<Recogniser> recogniser, std::shared_pt
             return;
         }
         Table t1 = recogniser->recognise(frame1, show_steps);
-        t1.print();
+        cout << print->printTable(t1);
         Mat frame2 = imread("../server/img/false.jpg");
         if(frame2.empty()){
             res.set_content("Вы не загрузили изображение для проверки", "text/plain");
             return;
         }
         Table t2 = recogniser->recognise(frame2, show_steps);
-        t2.print();
+        cout << print->printTable(t2);
         vector<vector<int>> Mist1 = Check(t1,t2);
         string mistakes = print->print(Mist1);
         res.set_content(mistakes, "text/plain");
+    });
+
+    svr.Post("/recognise", [&recogniser, &print, &show_steps](const Request& req, Response& res) {
+        string image_name = "../server/img/tmp.jpg";
+        ofstream imageFile(image_name, ios::out | ios::binary);
+        imageFile.write(req.body.c_str(), req.body.size());
+        imageFile.close();
+
+        Mat img = imread(image_name);
+        Table t1 = recogniser->recognise(img, show_steps);
+        string tableString = print->printTable(t1);
+        cout <<  tableString;
+        res.set_content(tableString, "text/plain");
     });
 
     svr.listen("localhost", 8080);

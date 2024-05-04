@@ -3,8 +3,12 @@ project(MaiOpencv)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTORCC ON)
+
 find_package(OpenCV REQUIRED core highgui imgproc)
-find_package(Qt5 COMPONENTS Widgets REQUIRED)
+find_package(Qt5 REQUIRED COMPONENTS Widgets)
 
 add_executable(client 
   Main.cpp
@@ -12,6 +16,10 @@ add_executable(client
   AppGui.cpp
   JSONSender.cpp
   Parameters.cpp
+  MainWindow.cpp
+  Table.cpp
+  MainWindow.h
+  mainwindow.ui
 )
 
 include_directories(${OpenCV_INCLUDE_DIRS})
@@ -43,6 +51,9 @@ add_executable(server
 target_link_libraries(server ${OpenCV_LIBS})
 target_include_directories(server PUBLIC ~/rapidjson/include)
 target_include_directories(server PUBLIC "${cpp-httplib_SOURCE_DIR}")
+
+
+
 
 #[===[
 include(FetchContent)

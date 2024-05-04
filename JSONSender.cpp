@@ -6,7 +6,6 @@
 #include "JSONSender.h"
 #include "httplib.h"
 #include <iostream>
-#include <sstream>
 #include <string>
 #include <vector>
 
@@ -23,3 +22,22 @@ void JSONSender::send(std::string jsonString){
         std::cerr << "Request failed, error code: " << (res ? res->status : -1) << std::endl;
     }
 }
+
+string JSONSender::recognise(string imagePath){
+    ifstream imageFile(imagePath, ios::binary);
+    if (!imageFile) {
+        cerr << "Не найдена картинка, которую хотите отправить: " << imagePath << endl;
+        return "error";
+    }
+    stringstream imageBuffer;
+    imageBuffer << imageFile.rdbuf();
+
+    auto res = cli.Post("/recognise", imageBuffer.str(), "image/jpeg");
+    if (res && res->status == 200) {
+        return res->body;
+    } else {
+        cerr << "Картинка не загрузилась" << endl;
+        return "error";
+    }
+}
+

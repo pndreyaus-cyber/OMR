@@ -12,7 +12,7 @@ void AppConsole::run(std::shared_ptr<Sender> sender){
     int true_img_num, false_img_num;
     std::cout << "Введите номер картинки с правильными ответами: ";
     std::cin >> true_img_num;
-    std::cout << "\nВведите номер картинки с правильными ответами: ";
+    std::cout << "\nВведите номер картинки для проверки: ";
     std::cin >> false_img_num;
     string trueImgName = "../true/img" + to_string(true_img_num) + ".jpg";
     sender->sendTrueImage(trueImgName);

@@ -26,5 +26,27 @@ string JSONPrint::print(vector <vector<int>> Mist1) {
     writer.EndObject();
     
     return s.GetString();
+}
 
+string JSONPrint::printTable(Table& table){
+    StringBuffer s;
+    Writer<StringBuffer> writer(s);
+    writer.StartObject();
+    writer.Key("rows");
+    writer.Int(table.getRowNum());
+    writer.Key("cols");
+    writer.Int(table.getColNum());
+    writer.Key("table");
+    writer.StartArray();
+    for(int r = 0; r < table.getRowNum(); ++r){
+        writer.StartArray();
+        for(int c = 0; c < table.getColNum(); ++c){
+            writer.String(table.get(r, c).c_str());
+        }
+        writer.EndArray();
+    }
+    writer.EndArray();
+    writer.EndObject();
+    
+    return s.GetString();
 }

@@ -13,6 +13,8 @@ public:
     JSONSender() : Sender(){
     }
     void send(std::string jsonString) override;
+    string recognise(string imagePath) override;
+
 };
 
 #endif
