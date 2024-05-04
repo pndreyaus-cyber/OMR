@@ -7,13 +7,14 @@
 using namespace std;
 string NormalPrint::print(vector <vector<int>> Mist1) {
     std::stringstream sout;
+    sout << "Ряд\tКолонка\n";
     for (int i=0;i<Mist1.size();i++){
         for (int j=0;j<Mist1[i].size();j++){
-            sout<<Mist1[i][j]+1<<" ";
+            sout<<Mist1[i][j]+1<<"\t";
         }
         sout<<endl;
     }
-    sout<<Mist1.size()<<endl;
+    sout<<"Общее количество ошибок: " << Mist1.size() <<endl;
     return sout.str();
 }
 
