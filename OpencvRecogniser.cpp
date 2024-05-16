@@ -79,7 +79,7 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
 
                 if( approx.size() == 4 &&
-                    fabs(contourArea(approx)) > 450 &&
+                    fabs(contourArea(approx)) > 200 &&
                     isContourConvex(approx) )
                 {
                     double maxCosine = 0;
