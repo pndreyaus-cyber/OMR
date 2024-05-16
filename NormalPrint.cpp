@@ -22,6 +22,7 @@ string NormalPrint::printTable(Table& table){
     std::stringstream sout;
     sout << "==================\n";
     for(int r = 0; r < table.getRowNum(); ++r){
+        sout << (r + 1) << "\t| ";
         for(int c = 0; c < table.getColNum(); ++c){
             sout << table.get(r,c) << ' ';
         }

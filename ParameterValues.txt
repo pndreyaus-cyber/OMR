@@ -1,5 +1,5 @@
 app gui
 recogniser opencv
 sender json
-show_steps no
+show_steps yes
 printer normal

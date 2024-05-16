@@ -19,8 +19,8 @@
      <rect>
       <x>0</x>
       <y>0</y>
-      <width>971</width>
-      <height>681</height>
+      <width>1251</width>
+      <height>761</height>
      </rect>
     </property>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -208,13 +208,13 @@
        </property>
        <property name="maximumSize">
         <size>
-         <width>150</width>
+         <width>400</width>
          <height>16777215</height>
         </size>
        </property>
        <property name="font">
         <font>
-         <pointsize>15</pointsize>
+         <pointsize>10</pointsize>
         </font>
        </property>
        <property name="text">

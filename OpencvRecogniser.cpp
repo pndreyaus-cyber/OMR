@@ -34,7 +34,7 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
     squares.clear();
 
     Mat pyr, timg, gray0(image.size(), CV_8U), gray;
-
+    double imageArea = image.rows * image.cols;
     // down-scale and upscale the image to filter out the noise
     pyrDown(image, pyr, Size(image.cols/2, image.rows/2));
     pyrUp(pyr, timg, image.size());
@@ -79,7 +79,7 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
 
                 if( approx.size() == 4 &&
-                    fabs(contourArea(approx)) > 450 &&
+                    fabs(contourArea(approx)) > imageArea * 0.001 &&
                     isContourConvex(approx) )
                 {
                     double maxCosine = 0;
@@ -94,7 +94,7 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                     // if cosines of all angles are small
                     // (all angles are ~90 degree) then write quandrange
                     // vertices to resultant sequence
-                    if( maxCosine < 0.3 )
+                    if( maxCosine < 0.4 )
                         squares.push_back(approx);
                 }
             }
@@ -146,7 +146,7 @@ bool isCellEmpty(Mat& cellImage){
     calcHist( &croppedBorders, 1, 0, Mat(), hist, 1, &histSize, histRange, uniform, accumulate );
     int hist_w = 512, hist_h = 400;
     int bin_w = cvRound( (double) hist_w/histSize );
-    Mat histImage( hist_h, hist_w, CV_8UC3, Scalar( 0,0,0) );
+    Mat histImage( h ist_h, hist_w, CV_8UC3, Scalar( 0,0,0) );
     normalize(hist, hist, 0, histImage.rows, NORM_MINMAX, -1, Mat() );
     float blackPixels = 0;
     for(int i = 0; i < 12; ++i){
@@ -158,10 +158,20 @@ bool isCellEmpty(Mat& cellImage){
 
 
 Table OpencvRecogniser::recognise(Mat image, string show_steps){
+    std::cout << "recognising\n";
     resize(image, image, Size(), 0.15, 0.15, INTER_LINEAR);
 
     vector<vector<Point>> squares;
     findSquares(image, squares);
+
+    if(show_steps == "yes"){
+        vector<vector<Point>> true_sq_arr;
+        for(int i = 0; i < squares.size(); ++i){
+            true_sq_arr.push_back(squares[i]);
+        }
+ 
+        destroyAllWindows();
+    }
 
     // findSquares() найдет также и внешние прямоугольники, а надо только клетки таблицы
     // Из всех прямоугольников оставляем только прямоугольники, обозначающие клетки
@@ -218,7 +228,9 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
         polylines(image_cp, true_sq_arr, true, Scalar(0, 255, 0), 3, LINE_AA);
         imshow(wndname, image_cp);
         waitKey(0);
+        destroyAllWindows();
     }
+
     
     std::vector<std::vector<std::string>> table_vec(row_num, std::vector<std::string>(col_num, "E"));
     Mat grayImage;
