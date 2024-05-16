@@ -31,7 +31,9 @@ cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build
 Для скачивания обновлений с сайта<br>
 1. git pull
 
-
+Проверка первой картинки
 ![alt text](img/r1.png)
+Проверка второй картинки
 ![alt text](img/r2.png)
-
+Картинка по которой происходила проверка
+![alt text](img/r3.png)
