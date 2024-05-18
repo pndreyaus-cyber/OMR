@@ -3,6 +3,7 @@
 #include "App.h"
 #include "AppConsole.h"
 #include "AppGui.h"
+#include "AppQml.h"
 #include "Sender.h"
 #include "JSONSender.h"
 #include "Parameters.h"
@@ -18,6 +19,8 @@ std::shared_ptr<Sender> senderFactory(string sender){
 std::shared_ptr<App> appFactory(string app){
     if(app == "gui"){
         return std::make_shared<AppGui>();
+    }else if(app == "qml"){
+        return std::make_shared<AppQml>();
     }else{
         return std::make_shared<AppConsole>();
     }

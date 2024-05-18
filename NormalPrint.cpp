@@ -20,14 +20,14 @@ string NormalPrint::print(vector <vector<int>> Mist1) {
 
 string NormalPrint::printTable(Table& table){
     std::stringstream sout;
-    sout << "==================\n";
+    sout << "=== " << table.getRowNum() << ' ' << table.getColNum() << " ===\n";
     for(int r = 0; r < table.getRowNum(); ++r){
-        sout << (r + 1) << "\t| ";
+        sout << (r + 1) << " | ";
         for(int c = 0; c < table.getColNum(); ++c){
             sout << table.get(r,c) << ' ';
         }
         sout << '\n';
     }
-    sout << "==================\n";
+    sout << "===\n";
     return sout.str();
 }

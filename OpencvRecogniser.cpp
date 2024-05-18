@@ -79,7 +79,7 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
 
                 if( approx.size() == 4 &&
-                    fabs(contourArea(approx)) > imageArea * 0.001 &&
+                    fabs(contourArea(approx)) > imageArea * 0.01 &&
                     isContourConvex(approx) )
                 {
                     double maxCosine = 0;
@@ -146,7 +146,7 @@ bool isCellEmpty(Mat& cellImage){
     calcHist( &croppedBorders, 1, 0, Mat(), hist, 1, &histSize, histRange, uniform, accumulate );
     int hist_w = 512, hist_h = 400;
     int bin_w = cvRound( (double) hist_w/histSize );
-    Mat histImage( h ist_h, hist_w, CV_8UC3, Scalar( 0,0,0) );
+    Mat histImage( hist_h, hist_w, CV_8UC3, Scalar( 0,0,0) );
     normalize(hist, hist, 0, histImage.rows, NORM_MINMAX, -1, Mat() );
     float blackPixels = 0;
     for(int i = 0; i < 12; ++i){

@@ -1,4 +1,4 @@
-app gui
+app qml
 recogniser opencv
 sender json
 show_steps yes

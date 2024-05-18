@@ -8,24 +8,30 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
 find_package(OpenCV REQUIRED core highgui imgproc)
-find_package(Qt5 REQUIRED COMPONENTS Widgets)
+find_package(Qt5 COMPONENTS Core Quick Widgets REQUIRED)
 
 add_executable(client 
   Main.cpp
   AppConsole.cpp
   AppGui.cpp
+  AppQml.cpp
   JSONSender.cpp
   Parameters.cpp
   MainWindow.cpp
   Table.cpp
   MainWindow.h
   mainwindow.ui
+  ToDoModel.cpp
+  ToDoList.cpp
+  qml.qrc
 )
 
 include_directories(${OpenCV_INCLUDE_DIRS})
 #target_link_libraries(client ${OpenCV_LIBS})
 target_include_directories(client PUBLIC ~/rapidjson/include)
-target_link_libraries(client PRIVATE Qt5::Widgets)
+target_link_libraries(client PRIVATE Qt5::Widgets Qt5::Core Qt5::Quick)
+
+qt5_add_resources(QRC_SOURCES qml.qrc)
 
 include(FetchContent)
 FetchContent_Declare(cpp-httplib
