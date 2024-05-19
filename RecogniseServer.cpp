@@ -50,7 +50,7 @@ void RecogniseServer::run(std::shared_ptr<Recogniser> recogniser, std::shared_pt
         Table t2 = recogniser->recognise(frame2, show_steps);
         cout << print->printTable(t2);
         vector<vector<int>> Mist1 = Check(t1,t2);
-        string mistakes = print->print(Mist1);
+        string mistakes = print->printMistakes(Mist1);
         res.set_content(mistakes, "text/plain");
     });
 

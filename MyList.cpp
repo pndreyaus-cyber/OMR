@@ -1,28 +1,28 @@
 #include <QFileDialog>
 #include <iostream>
 #include <string>
-#include "ToDoList.h"
+#include "MyList.h"
 #include <sstream>
 
 const QString DEFAULT_PATH = QString::fromStdString("/home/pndreya/pz/pz/");
 
 
-ToDoList::ToDoList(QObject *parent) : QObject(parent){}
-ToDoList::ToDoList(std::shared_ptr<Sender> sender, QObject *parent) : QObject(parent){
+MyList::MyList(QObject *parent) : QObject(parent){}
+MyList::MyList(std::shared_ptr<Sender> sender, QObject *parent) : QObject(parent){
     this->sender = sender;
 }
 
-QVector<ToDoItem> ToDoList::items() const
+QVector<MyItem> MyList::items() const
 {
     return mItems;
 }
 
-bool ToDoList::setItemAt(int index, const ToDoItem &item)
+bool MyList::setItemAt(int index, const MyItem &item)
 {
     if (index < 0 || index >= mItems.size())
         return false;
 
-    const ToDoItem &oldItem = mItems.at(index);
+    const MyItem &oldItem = mItems.at(index);
     if (item.done == oldItem.done && item.description == oldItem.description)
         return false;
 
@@ -30,14 +30,14 @@ bool ToDoList::setItemAt(int index, const ToDoItem &item)
     return true;
 }
 
-void ToDoList::appendItem()
+void MyList::appendItem()
 {
     emit preItemAppended();
     QString fileName = QFileDialog::getOpenFileName(nullptr,
         tr("Open Image"), DEFAULT_PATH, tr("Image Files (*.png *.jpg *.bmp)"));
     std::cout << fileName.toStdString() << std::endl;
 
-    ToDoItem item;
+    MyItem item;
     item.done = false;
     item.description = fileName;
     mItems.append(item);
@@ -45,7 +45,7 @@ void ToDoList::appendItem()
     emit postItemAppended();
 }
 
-void ToDoList::removeCompletedItems()
+void MyList::removeCompletedItems()
 {
     for (int i = 0; i < mItems.size(); ) {
         if (mItems.at(i).done) {
@@ -60,7 +60,7 @@ void ToDoList::removeCompletedItems()
     }
 }
 
-void ToDoList::uploadTrueImage(){
+void MyList::uploadTrueImage(){
     emit preUploadTrueImage();
     QString fileName = QFileDialog::getOpenFileName(nullptr,
         tr("Open Image"), DEFAULT_PATH, tr("Image Files (*.png *.jpg *.bmp)"));
@@ -71,7 +71,7 @@ void ToDoList::uploadTrueImage(){
     emit postUploadTrueImage();
 }
 
-QString ToDoList::currentPath(){ 
+QString MyList::currentPath(){ 
     for (int i = 0; i < mItems.size(); ++i) {
         if (mItems.at(i).done) {
             std::cout << "currentPath(): " << mItems.at(i).description.toStdString() << std::endl;
@@ -80,19 +80,19 @@ QString ToDoList::currentPath(){
     }
 }
 
-QString ToDoList::trueSource(){
+QString MyList::trueSource(){
     std::cout << "trueSource() " << m_trueSource.toStdString() << std::endl;
     sender->sendTrueImage(m_trueSource.toStdString());
     return m_trueSource;
 }
 
-QString ToDoList::recogniseTable(){
+QString MyList::recogniseTable(){
     std::cout << "Calling recognised Tables\n";
     QString ans = QString::fromStdString(sender->recognise(m_source.toStdString()));
     return ans;
 }
 
-QString ToDoList::mistakes(){
+QString MyList::mistakes(){
     std::stringstream sout;
     std::cout << "Start mistake check++++++\n";
     for (int i = 0; i < mItems.size(); ++i) {

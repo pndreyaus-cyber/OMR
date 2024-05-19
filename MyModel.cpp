@@ -1,14 +1,14 @@
-#include "ToDoModel.h"
+#include "MyModel.h"
 
-#include "ToDoList.h"
+#include "MyList.h"
 
-ToDoModel::ToDoModel(QObject *parent)
+MyModel::MyModel(QObject *parent)
     : QAbstractListModel(parent)
     , mList(nullptr)
 {
 }
 
-int ToDoModel::rowCount(const QModelIndex &parent) const
+int MyModel::rowCount(const QModelIndex &parent) const
 {
     // For list models only the root node (an invalid parent) should return the list's size. For all
     // other (valid) parents, rowCount() should return 0 so that it does not become a tree model.
@@ -18,12 +18,12 @@ int ToDoModel::rowCount(const QModelIndex &parent) const
     return mList->items().size();
 }
 
-QVariant ToDoModel::data(const QModelIndex &index, int role) const
+QVariant MyModel::data(const QModelIndex &index, int role) const
 {
     if (!index.isValid() || !mList)
         return QVariant();
 
-    const ToDoItem item = mList->items().at(index.row());
+    const MyItem item = mList->items().at(index.row());
     switch (role) {
     case DoneRole:
         return QVariant(item.done);
@@ -34,12 +34,12 @@ QVariant ToDoModel::data(const QModelIndex &index, int role) const
     return QVariant();
 }
 
-bool ToDoModel::setData(const QModelIndex &index, const QVariant &value, int role)
+bool MyModel::setData(const QModelIndex &index, const QVariant &value, int role)
 {
     if (!mList)
         return false;
 
-    ToDoItem item = mList->items().at(index.row());
+    MyItem item = mList->items().at(index.row());
     switch (role) {
     case DoneRole:
         item.done = value.toBool();
@@ -56,7 +56,7 @@ bool ToDoModel::setData(const QModelIndex &index, const QVariant &value, int rol
     return false;
 }
 
-Qt::ItemFlags ToDoModel::flags(const QModelIndex &index) const
+Qt::ItemFlags MyModel::flags(const QModelIndex &index) const
 {
     if (!index.isValid())
         return Qt::NoItemFlags;
@@ -64,7 +64,7 @@ Qt::ItemFlags ToDoModel::flags(const QModelIndex &index) const
     return Qt::ItemIsEditable;
 }
 
-QHash<int, QByteArray> ToDoModel::roleNames() const
+QHash<int, QByteArray> MyModel::roleNames() const
 {
     QHash<int, QByteArray> names;
     names[DoneRole] = "done";
@@ -72,12 +72,12 @@ QHash<int, QByteArray> ToDoModel::roleNames() const
     return names;
 }
 
-ToDoList *ToDoModel::list() const
+MyList *MyModel::list() const
 {
     return mList;
 }
 
-void ToDoModel::setList(ToDoList *list)
+void MyModel::setList(MyList *list)
 {
     beginResetModel();
 
@@ -87,18 +87,18 @@ void ToDoModel::setList(ToDoList *list)
     mList = list;
 
     if (mList) {
-        connect(mList, &ToDoList::preItemAppended, this, [=]() {
+        connect(mList, &MyList::preItemAppended, this, [=]() {
             const int index = mList->items().size();
             beginInsertRows(QModelIndex(), index, index);
         });
-        connect(mList, &ToDoList::postItemAppended, this, [=]() {
+        connect(mList, &MyList::postItemAppended, this, [=]() {
             endInsertRows();
         });
 
-        connect(mList, &ToDoList::preItemRemoved, this, [=](int index) {
+        connect(mList, &MyList::preItemRemoved, this, [=](int index) {
             beginRemoveRows(QModelIndex(), index, index);
         });
-        connect(mList, &ToDoList::postItemRemoved, this, [=]() {
+        connect(mList, &MyList::postItemRemoved, this, [=]() {
             endRemoveRows();
         });
     }

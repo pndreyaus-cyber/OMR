@@ -7,13 +7,13 @@
 
 #include "Sender.h"
 
-struct ToDoItem
+struct MyItem
 {
     bool done;
     QString description;
 };
 
-class ToDoList : public QObject
+class MyList : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(QString source READ source WRITE setSource NOTIFY sourceChanged);
@@ -21,12 +21,12 @@ class ToDoList : public QObject
     Q_PROPERTY(QString mistakesText READ mistakesText WRITE setMistakesText NOTIFY mistakesTextChanged);
 
 public:
-    explicit ToDoList(QObject *parent = nullptr);
-    explicit ToDoList(std::shared_ptr<Sender> sender, QObject *parent = nullptr);
+    explicit MyList(QObject *parent = nullptr);
+    explicit MyList(std::shared_ptr<Sender> sender, QObject *parent = nullptr);
 
-    QVector<ToDoItem> items() const;
+    QVector<MyItem> items() const;
 
-    bool setItemAt(int index, const ToDoItem &item);
+    bool setItemAt(int index, const MyItem &item);
 
     QString recognisedTable() const { return m_recognisedTable; }
     QString mistakesText() const { return m_mistakesText; }
@@ -76,7 +76,7 @@ public slots:
     void uploadTrueImage();
 
 private:
-    QVector<ToDoItem> mItems;
+    QVector<MyItem> mItems;
     QString m_source;
     QString m_trueSource;
     QString m_recognisedTable = QString::fromStdString("Empty1\nEmpty1\nEmpty1\nEmpty1\n");

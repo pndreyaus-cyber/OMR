@@ -21,8 +21,8 @@ add_executable(client
   Table.cpp
   MainWindow.h
   mainwindow.ui
-  ToDoModel.cpp
-  ToDoList.cpp
+  MyModel.cpp
+  MyList.cpp
   qml.qrc
 )
 

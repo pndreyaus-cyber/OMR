@@ -2,7 +2,7 @@ import QtQuick 2.7
 import QtQuick.Controls 2.0
 import QtQuick.Layouts 1.3
 
-import ToDo 1.0
+import My 1.0
 
 Column{
     width : parent.width
@@ -11,12 +11,12 @@ Column{
         Button {
             id: addListItem
             text: qsTr("+")
-            onClicked : toDoList.appendItem()
+            onClicked : myList.appendItem()
         }
         Button {
             id: deleteListItem
             text: qsTr("-")
-            onClicked : toDoList.removeCompletedItems()
+            onClicked : myList.removeCompletedItems()
         }
     }
     Frame {
@@ -27,8 +27,8 @@ Column{
             clip: true
             anchors.fill : parent
 
-            model: ToDoModel {
-                list: toDoList
+            model: MyModel {
+                list: myList
             }
 
             delegate: RowLayout {

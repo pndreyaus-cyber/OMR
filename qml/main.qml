@@ -20,15 +20,15 @@ ApplicationWindow {
             Column{
                 width : 700
                 anchors.centerIn : parent
-                ToDoList{
+                MyList{
                 }
                 Button {
                     id: showFalseImage
                     text: qsTr("Показать")
                     width : parent.width
                     onClicked: {
-                        toDoList.source = toDoList.currentPath()
-                        toDoList.recognisedTable = toDoList.recogniseTable();
+                        myList.source = myList.currentPath()
+                        myList.recognisedTable = myList.recogniseTable();
                         stackView.push(helloPage)
                     }
                 }
@@ -37,7 +37,7 @@ ApplicationWindow {
                     width : parent.width
                     text: qsTr("Загрузить правильные ответы")
                     onClicked: {
-                        toDoList.uploadTrueImage()
+                        myList.uploadTrueImage()
                     }
                 }
                 Button {
@@ -45,8 +45,8 @@ ApplicationWindow {
                     width : parent.width
                     text: qsTr("Показать правильные ответы")
                     onClicked: {
-                        toDoList.source = toDoList.trueSource();
-                        toDoList.recognisedTable = toDoList.recogniseTable();
+                        myList.source = myList.trueSource();
+                        myList.recognisedTable = myList.recogniseTable();
                         stackView.push(helloPage)
                     }
                 }
@@ -55,7 +55,7 @@ ApplicationWindow {
                     width : parent.width
                     text: qsTr("Проверить выбранные тесты")
                     onClicked: {
-                        toDoList.mistakesText = toDoList.mistakes();
+                        myList.mistakesText = myList.mistakes();
                         stackView.push(mistakesPage)
                     }
                 }
@@ -81,7 +81,7 @@ ApplicationWindow {
 
                 Image {
                     id: displayImage
-                    source: toDoList.source  // Replace with your image path
+                    source: myList.source  // Replace with your image path
                     width: 500
                     fillMode: Image.PreserveAspectFit
                 }
@@ -90,7 +90,7 @@ ApplicationWindow {
                     width: parent.width
                     wrapMode: Text.WordWrap//"WordWrap"   
                     elide:Text.ElideRight
-                    text : toDoList.recognisedTable
+                    text : myList.recognisedTable
                 }
             }
         }
@@ -117,7 +117,7 @@ ApplicationWindow {
                     width: 700
                     wrapMode: Text.WordWrap//"WordWrap"   
                     elide:Text.ElideRight
-                    text : toDoList.mistakesText
+                    text : myList.mistakesText
                 }
             }
         }

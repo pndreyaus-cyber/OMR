@@ -5,7 +5,7 @@
 #include <iostream>
 #include <sstream>
 using namespace std;
-string NormalPrint::print(vector <vector<int>> Mist1) {
+string NormalPrint::printMistakes(vector <vector<int>> Mist1) {
     std::stringstream sout;
     sout << "Ряд\tКолонка\n";
     for (int i=0;i<Mist1.size();i++){

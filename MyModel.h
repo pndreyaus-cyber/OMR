@@ -3,17 +3,17 @@
 
 #include <QAbstractListModel>
 
-#include "ToDoModel.h"
+#include "MyModel.h"
 
-class ToDoList;
+class MyList;
 
-class ToDoModel : public QAbstractListModel
+class MyModel : public QAbstractListModel
 {
     Q_OBJECT
-    Q_PROPERTY(ToDoList *list READ list WRITE setList)
+    Q_PROPERTY(MyList *list READ list WRITE setList)
 
 public:
-    explicit ToDoModel(QObject *parent = nullptr);
+    explicit MyModel(QObject *parent = nullptr);
 
     enum {
         DoneRole = Qt::UserRole,
@@ -33,11 +33,11 @@ public:
 
     virtual QHash<int, QByteArray> roleNames() const override;
 
-    ToDoList *list() const;
-    void setList(ToDoList *list);
+    MyList *list() const;
+    void setList(MyList *list);
 
 private:
-    ToDoList *mList;
+    MyList *mList;
 };
 
 #endif // TODOMODEL_H
