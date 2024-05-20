@@ -10,7 +10,7 @@ protected:
     string type;
 public:
     virtual ~Print(){}
-    virtual string print(vector <vector<int>> Mist1) = 0;
+    virtual string printMistakes(vector <vector<int>> Mist1) = 0;
     virtual string printTable(Table& table) = 0;
     string getType(){
         return type;

@@ -5,7 +5,7 @@
 #include <iostream>
 #include <sstream>
 using namespace std;
-string NormalPrint::print(vector <vector<int>> Mist1) {
+string NormalPrint::printMistakes(vector <vector<int>> Mist1) {
     std::stringstream sout;
     sout << "Ряд\tКолонка\n";
     for (int i=0;i<Mist1.size();i++){
@@ -20,13 +20,14 @@ string NormalPrint::print(vector <vector<int>> Mist1) {
 
 string NormalPrint::printTable(Table& table){
     std::stringstream sout;
-    sout << "==================\n";
+    sout << "=== " << table.getRowNum() << ' ' << table.getColNum() << " ===\n";
     for(int r = 0; r < table.getRowNum(); ++r){
+        sout << (r + 1) << " | ";
         for(int c = 0; c < table.getColNum(); ++c){
             sout << table.get(r,c) << ' ';
         }
         sout << '\n';
     }
-    sout << "==================\n";
+    sout << "===\n";
     return sout.str();
 }

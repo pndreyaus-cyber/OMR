@@ -8,7 +8,7 @@ public:
     JSONPrint() {
         type = "json";
     }
-    string print(vector <vector<int>> Mist1) override;
+    string printMistakes(vector <vector<int>> Mist1) override;
     string printTable(Table& table) override;
 
 };

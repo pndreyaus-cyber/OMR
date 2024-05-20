@@ -9,7 +9,7 @@
 using namespace std;
 using namespace rapidjson;
 
-string JSONPrint::print(vector <vector<int>> Mist1) {
+string JSONPrint::printMistakes(vector <vector<int>> Mist1) {
     StringBuffer s;
     Writer<StringBuffer> writer(s);
     writer.StartObject();
