@@ -22,11 +22,11 @@ void AppQml::run(std::shared_ptr<Sender> sender){
     qmlRegisterUncreatableType<MyList>("My", 1, 0, "MyList",
         QStringLiteral("MyList should not be created in QML"));
 
-    MyList MyList(sender);
+    MyList myList(sender);
 
     QQmlApplicationEngine engine;
 
-    engine.rootContext()->setContextProperty(QStringLiteral("MyList"), &MyList);
+    engine.rootContext()->setContextProperty(QStringLiteral("myList"), &myList);
     const QUrl url(QStringLiteral("../qml/main.qml"));
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
                      &app, [url](QObject *obj, const QUrl &objUrl) {
