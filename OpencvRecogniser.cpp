@@ -9,14 +9,11 @@
 #include <iostream>
 #include <cmath>
 #include <algorithm>
-#include <cmath>
 
 #define TESTS
 
 using namespace std;
 using namespace cv;
-
-int m_cny = 0;
 
 
 int thresh = 50, N = 11;
@@ -37,18 +34,18 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
     squares.clear();
 
     Mat pyr, timg, gray0(image.size(), CV_8U), gray;
-    double imageArea = image.rows * image.cols;
+
     // down-scale and upscale the image to filter out the noise
     pyrDown(image, pyr, Size(image.cols/2, image.rows/2));
     pyrUp(pyr, timg, image.size());
     vector<vector<Point> > contours;
-    vector<float> areas;
-    areas.push_back(400);
+
     // find squares in every color plane of the image
     for( int c = 0; c < 3; c++ )
     {
         int ch[] = {c, 0};
         mixChannels(&timg, 1, &gray0, 1, ch, 1);
+
         // try several threshold levels
         for( int l = 0; l < N; l++)
         {
@@ -73,18 +70,18 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
             findContours(gray, contours, RETR_LIST, CHAIN_APPROX_SIMPLE);
             //std::cout << "contour size " << contours.size() << '\n';
             vector<Point> approx;
+
             // test each contour
             for( size_t i = 0; i < contours.size(); i++ )
             {
                 // approximate contour with accuracy proportional
                 // to the contour perimeter
                 approxPolyDP(contours[i], approx, arcLength(contours[i], true)*0.02, true);
-                //float curr_area = (areas[areas.size() / 2] >  ? 100 : areas[areas.size() / 2]);
 
                 if( approx.size() == 4 &&
-                    fabs(contourArea(approx)) > 300 && isContourConvex(approx) )
+                    fabs(contourArea(approx)) > 200 &&
+                    isContourConvex(approx) )
                 {
-
                     double maxCosine = 0;
 
                     for( int j = 2; j < 5; j++ )
@@ -97,19 +94,12 @@ static void findSquares(const Mat& image, vector<vector<Point> >& squares )
                     // if cosines of all angles are small
                     // (all angles are ~90 degree) then write quandrange
                     // vertices to resultant sequence
-                    if( maxCosine < 0.4 )
-                        squares.push_back(approx); 
-                        areas.push_back(fabs(contourArea(approx))); 
-                        int pr = areas.size() - 1;
-                        while(pr > 0 && areas[pr - 1] > areas[pr]){
-                            std::swap(areas[pr - 1], areas[pr]);
-                            --pr;
-                        }
+                    if( maxCosine < 0.3 )
+                        squares.push_back(approx);
                 }
             }
         }
     }
-    //std::cout << "rect " << fabs(contourArea(approx)) << ' ' << imageArea << '\n';
 }
 
 // поиск точки пересечения двух отерзков: с концами 1 и 3, с концами 2 и 4
@@ -148,7 +138,7 @@ bool isCellEmpty(Mat& cellImage){
     int w = cellImage.size().width;
     int h = cellImage.size().height;
     Mat croppedBorders = cellImage(Rect(w * (1 - k) / 2, h * (1 - k) / 2, w * k, h * k));
-    int histSize = 30;
+    int histSize = 20;
     float range[] = { 0, 256 }; //the upper boundary is exclusive
     bool uniform = true, accumulate = false;
     const float* histRange[] = { range };
@@ -159,19 +149,16 @@ bool isCellEmpty(Mat& cellImage){
     Mat histImage( hist_h, hist_w, CV_8UC3, Scalar( 0,0,0) );
     normalize(hist, hist, 0, histImage.rows, NORM_MINMAX, -1, Mat() );
     float blackPixels = 0;
-    float allPixels = 0;
-    for(int i = 0; i < histSize; ++i){
-        allPixels += hist.at<float>(i);
-        if(i < 20){
-            blackPixels += hist.at<float>(i);
-        }
+    for(int i = 0; i < 12; ++i){
+        blackPixels += hist.at<float>(i);
     }
-    return (blackPixels / allPixels) < 0.01;
+
+    return blackPixels <= 30;
 }
 
 
 Table OpencvRecogniser::recognise(Mat image, string show_steps){
-    std::cout << "Recognise start\n";
+    resize(image, image, Size(), 0.15, 0.15, INTER_LINEAR);
 
     vector<vector<Point>> squares;
     findSquares(image, squares);
@@ -221,7 +208,18 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
         ++col_num;
     }
     int row_num = num_cells / col_num;
-
+    
+    if(show_steps == "yes"){
+        vector<vector<Point>> true_sq_arr;
+        for(int i = 0; i < num_cells; ++i){
+            true_sq_arr.push_back(squares[i]);
+        }
+        Mat image_cp = image.clone();
+        polylines(image_cp, true_sq_arr, true, Scalar(0, 255, 0), 3, LINE_AA);
+        imshow(wndname, image_cp);
+        waitKey(0);
+        destroyAllWindows();
+    }
     
     std::vector<std::vector<std::string>> table_vec(row_num, std::vector<std::string>(col_num, "E"));
     Mat grayImage;
@@ -229,24 +227,13 @@ Table OpencvRecogniser::recognise(Mat image, string show_steps){
     int curr_row = 0;
     int curr_col = 0;
     for(int sq_n = 0; sq_n < num_cells; ++sq_n){
-        Rect bRect = boundingRect(squares[sq_n]);
-        Mat cellImage = grayImage(bRect);
-        bool isEmpty = isCellEmpty(cellImage);
-        table_vec[curr_row][curr_col] = (isEmpty ? "E" : "O");
+        Mat cellImage = grayImage(boundingRect(squares[sq_n]));
+        table_vec[curr_row][curr_col] = (isCellEmpty(cellImage) ? "E" : "O");
         ++curr_col;
         if(curr_col >= col_num){
             curr_col = 0;
             ++curr_row;
         }
-    }
-
-    std::cout << "====\n";
-    for(int r = 0; r < row_num; ++r){
-        std::cout << (r + 1) << " | ";
-        for(int c = 0; c < col_num; ++c){
-            std::cout << table_vec[r][c] << ' ';
-        }
-        std::cout << '\n';
     }
     return Table(row_num, col_num, table_vec);
 }

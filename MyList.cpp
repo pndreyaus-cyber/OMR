@@ -4,7 +4,7 @@
 #include "MyList.h"
 #include <sstream>
 
-const QString DEFAULT_PATH = QString::fromStdString("/home/pndreya/pz/pz/");
+const QString DEFAULT_PATH = QString::fromStdString("/home/pndreya/new_pz/pz/");
 
 
 MyList::MyList(QObject *parent) : QObject(parent){}
