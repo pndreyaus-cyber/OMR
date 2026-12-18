@@ -1,39 +1,69 @@
-После сборки, для запуска приложения надо:<br>
-1. В отдельном окне запустить сервер ``` ./server ```
-2. В файле ParameterValues.txt изменить необходимые параметры
-3. Изменить размер загруженных картинок так, чтобы 1 клетка таблицы была около 400-500 пикселей (если в таблице 3 колонки, то можно ширину сделать 1500 пикселей)
-4. ./client
+# Application setup and usage
 
-Параметры
-- app Формат запуска приложения
-    - console В командной строке
-    - gui С графическим интерфейсом
+## Build the project
 
-Для сборки проекта в файле CMakeLists.txt нужно изменить путь к установленной библиотеке rapidjson.
-cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build 
+Before building, update the path to your RapidJSON installation in `CMakeLists.txt`.
 
+```bash
+mkdir build
+cd build
+cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build
+cmake --build .
+```
 
-Для запуска проекта:<br>
-1. mkdir build
-2. cd build
-3. cmake .. -DCMAKE_PREFIX_PATH=~/OpenCV/build 
-4. cmake --build .
-5. ./client
+## Run the application
 
-Для загрузки изменений на сайт<br>
-1. Выйти в папку pz
-2. rm -rf build
-3. git status
-4. git add .......
-5. git commit -m "комментарий"
-6. git push
+After building the project:
 
-Для скачивания обновлений с сайта<br>
-1. git pull
+1. Start the server in a separate terminal window:
 
-Проверка первой картинки
-![alt text](img/r1.png)
-Проверка второй картинки
-![alt text](img/r2.png)
-Картинка по которой происходила проверка
-![alt text](img/r3.png)
+   ```bash
+   ./server
+   ```
+
+2. Update the required settings in `ParameterValues.txt`.
+3. Resize the input images so that each table cell spans about 400–500 pixels. For example, for a table with three columns, you can use an image width of 1,500 pixels.
+4. Start the client:
+
+   ```bash
+   ./client
+   ```
+
+## Parameters
+
+The `app` setting selects the application mode:
+
+- `console` — command-line interface
+- `gui` — graphical user interface
+
+## Push changes to the repository
+
+From the `pz` project directory, run the commands below. Replace `<files>` with the paths of the files you want to commit.
+
+```bash
+rm -rf build
+git status
+git add <files>
+git commit -m "commit message"
+git push
+```
+
+## Pull updates from the repository
+
+```bash
+git pull
+```
+
+## Test images
+
+### First image test
+
+![First image test](img/r1.png)
+
+### Second image test
+
+![Second image test](img/r2.png)
+
+### Image used for testing
+
+![Image used for testing](img/r3.png)
