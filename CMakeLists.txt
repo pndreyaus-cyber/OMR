@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.14)
 project(MaiOpencv)
 set(CMAKE_CXX_STANDARD 14)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,20 +11,24 @@ find_package(OpenCV REQUIRED core highgui imgproc)
 find_package(Qt5 COMPONENTS Core Quick Widgets REQUIRED)
 
 add_executable(client 
-  Main.cpp
-  AppConsole.cpp
-  AppGui.cpp
-  AppQml.cpp
-  JSONSender.cpp
-  Parameters.cpp
-  MainWindow.cpp
-  Table.cpp
-  MainWindow.h
+  src/Main.cpp
+  src/AppConsole.cpp
+  src/AppGui.cpp
+  src/AppQml.cpp
+  src/JSONSender.cpp
+  src/Parameters.cpp
+  src/MainWindow.cpp
+  src/Table.cpp
+  src/MainWindow.h
   mainwindow.ui
-  MyModel.cpp
-  MyList.cpp
+  src/MyModel.cpp
+  src/MyList.cpp
   qml.qrc
 )
+
+# The Qt form remains at the repository root.
+set_property(TARGET client PROPERTY AUTOUIC_SEARCH_PATHS "${CMAKE_CURRENT_SOURCE_DIR}")
+target_include_directories(client PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 
 include_directories(${OpenCV_INCLUDE_DIRS})
 #target_link_libraries(client ${OpenCV_LIBS})
@@ -43,17 +47,18 @@ target_include_directories(client PUBLIC "${cpp-httplib_SOURCE_DIR}")
 
 
 add_executable(server 
-  RecogniseServer.cpp
-  MainServer.cpp
-  FakeRecogniser.cpp
-  OpencvRecogniser.cpp
-  Table.cpp
-  Parameters.cpp
-  NormalPrint.cpp
-  JSONPrint.cpp
-  Check.cpp
+  src/RecogniseServer.cpp
+  src/MainServer.cpp
+  src/FakeRecogniser.cpp
+  src/OpencvRecogniser.cpp
+  src/Table.cpp
+  src/Parameters.cpp
+  src/NormalPrint.cpp
+  src/JSONPrint.cpp
+  src/Check.cpp
 )
 #target_include_directories(test_server PUBLIC ~/cpp-httplib/cpp-httplib)
+target_include_directories(server PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(server ${OpenCV_LIBS})
 target_include_directories(server PUBLIC ~/rapidjson/include)
 target_include_directories(server PUBLIC "${cpp-httplib_SOURCE_DIR}")
@@ -73,11 +78,12 @@ enable_testing()
 
 add_executable(
   hello_test
-  MainTests.cpp
-  OpencvRecogniser.cpp
-  Table.cpp
-  Parameters.cpp
+  tests/MainTests.cpp
+  src/OpencvRecogniser.cpp
+  src/Table.cpp
+  src/Parameters.cpp
 )
+target_include_directories(hello_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(hello_test ${OpenCV_LIBS})
 target_link_libraries(
   hello_test
